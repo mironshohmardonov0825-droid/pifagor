@@ -1,0 +1,3131 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071329">
+    <meta name="description"
+        content="Pifagor teoremasi, geometriya formulalari, interaktiv kalkulyatorlar va hayotiy misollar.">
+    <title>PIFAGOR — Interaktiv geometriya laboratoriyasi</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #071329;
+            --bg-deep: #050d1e;
+            --panel: #0d2040;
+            --panel-2: #10294d;
+            --blue: #61d0ff;
+            --blue-2: #3d8cff;
+            --yellow: #ffe56b;
+            --green: #6ff0bd;
+            --purple: #a99aff;
+            --pink: #ff9db1;
+            --white: #f5f8ff;
+            --muted: #a4b6d0;
+            --line: #ffffff18;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--white);
+            font-family: Manrope, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 12% 5%, #287dff28, transparent 34%),
+                radial-gradient(ellipse at 88% 38%, #61d0ff14, transparent 32%),
+                linear-gradient(180deg, #071329, #08172f 60%, #061126);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 42px));
+            margin: auto;
+        }
+
+        header,
+        main,
+        footer {
+            position: relative;
+        }
+
+        header {
+            z-index: 100;
+        }
+
+        main,
+        footer {
+            z-index: 1;
+        }
+
+        /* ====================================
+   ANIMATSIYALI GEOMETRIK BACKGROUND
+==================================== */
+
+        .math-background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-triangle {
+            position: absolute;
+            width: 210px;
+            overflow: visible;
+            color: var(--blue);
+            opacity: .24;
+            filter:
+                drop-shadow(0 0 6px currentColor) drop-shadow(0 0 17px currentColor);
+            animation: triangleDrift 18s ease-in-out infinite;
+        }
+
+        .bg-triangle path {
+            fill: rgba(61, 140, 255, .018);
+            stroke: currentColor;
+            stroke-width: 2.1;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            stroke-dasharray: 540;
+            animation: lineGlow 5s ease-in-out infinite;
+        }
+
+        .bg-triangle .angle-mark {
+            fill: none;
+            stroke-width: 1.7;
+            stroke-dasharray: 4 4;
+        }
+
+        .bg-triangle .bg-label {
+            fill: currentColor;
+            stroke: none;
+            font-size: 12px;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+        }
+
+        .bg-t1 {
+            left: -65px;
+            top: 12%;
+            color: #61d0ff;
+        }
+
+        .bg-t2 {
+            right: -55px;
+            top: 23%;
+            width: 190px;
+            color: #ffe56b;
+            animation-delay: -5s;
+        }
+
+        .bg-t3 {
+            left: -75px;
+            top: 62%;
+            width: 230px;
+            color: #a99aff;
+            animation-delay: -8s;
+        }
+
+        .bg-t4 {
+            right: -75px;
+            top: 60%;
+            width: 250px;
+            color: #6ff0bd;
+            animation-delay: -3s;
+        }
+
+        .bg-t5 {
+            left: 38%;
+            bottom: -75px;
+            width: 180px;
+            color: #ff9db1;
+            animation-delay: -7s;
+        }
+
+        .bg-t6 {
+            left: 58%;
+            top: 1%;
+            width: 145px;
+            color: #83aaff;
+            animation-delay: -10s;
+        }
+
+        .bg-formula {
+            position: absolute;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            white-space: nowrap;
+            color: var(--blue);
+            opacity: .13;
+            text-shadow: 0 0 8px currentColor, 0 0 20px currentColor;
+            animation: formulaDrift 15s ease-in-out infinite;
+        }
+
+        .bgf1 {
+            left: 17%;
+            top: 27%;
+            font-size: 18px;
+        }
+
+        .bgf2 {
+            right: 13%;
+            top: 48%;
+            font-size: 16px;
+            color: var(--green);
+            animation-delay: -4s;
+        }
+
+        .bgf3 {
+            left: 37%;
+            bottom: 12%;
+            font-size: 17px;
+            color: var(--yellow);
+            animation-delay: -7s;
+        }
+
+        .bgf4 {
+            right: 27%;
+            top: 8%;
+            font-size: 14px;
+            color: var(--purple);
+            animation-delay: -9s;
+        }
+
+        @keyframes triangleDrift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(-4deg);
+            }
+
+            50% {
+                transform: translate(22px, -28px) rotate(5deg);
+            }
+        }
+
+        @keyframes lineGlow {
+
+            0%,
+            100% {
+                opacity: .45;
+                stroke-width: 1.8;
+            }
+
+            50% {
+                opacity: 1;
+                stroke-width: 2.8;
+            }
+        }
+
+        @keyframes formulaDrift {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: .08;
+            }
+
+            50% {
+                transform: translateY(-22px);
+                opacity: .19;
+            }
+        }
+
+        /* HEADER */
+
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            border-bottom: 1px solid transparent;
+            transition: .3s;
+        }
+
+        .site-header.scrolled {
+            background: rgba(7, 19, 41, .9);
+            backdrop-filter: blur(18px);
+            border-color: var(--line);
+        }
+
+        .nav {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--blue), var(--blue-2));
+            color: #06142a;
+            font-size: 23px;
+            font-weight: 900;
+            box-shadow: 0 8px 25px #3d8cff40;
+        }
+
+        .brand em {
+            color: var(--blue);
+            font-style: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            color: #bdcce1;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .nav-links a {
+            transition: color .25s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue);
+        }
+
+        .nav-cta {
+            padding: 11px 16px;
+            border: 1px solid #61d0ff55;
+            color: var(--blue);
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 900;
+            transition: .25s;
+        }
+
+        .nav-cta:hover {
+            background: var(--blue);
+            color: #06142a;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--line);
+            color: white;
+            padding: 9px 12px;
+            border-radius: 10px;
+        }
+
+        /* UMUMIY BO'LIMLAR */
+
+        .section {
+            padding: 88px 0;
+            position: relative;
+        }
+
+        .section-head {
+            max-width: 770px;
+            margin-bottom: 36px;
+        }
+
+        .tag {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Space Grotesk", sans-serif;
+        }
+
+        h2 {
+            font-size: clamp(32px, 4.3vw, 53px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin: 13px 0 16px;
+        }
+
+        .gradient {
+            background: linear-gradient(100deg, #fff, #b3eaff 48%, #65aaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .desc {
+            color: var(--muted);
+            line-height: 1.85;
+            font-size: 14px;
+            max-width: 760px;
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(16, 41, 77, .92), rgba(11, 29, 56, .94));
+            padding: 26px;
+            box-shadow: 0 18px 50px #00000014;
+        }
+
+        .glass {
+            border: 1px solid #ffffff1a;
+            background: linear-gradient(145deg, #122c50d9, #0b1c37e8);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 19px;
+            border-radius: 13px;
+            border: 0;
+            font-size: 13px;
+            font-weight: 900;
+            transition: .25s;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: #071329;
+            box-shadow: 0 12px 30px #ffe56b18;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 35px #ffe56b28;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--line);
+            color: #dce9fa;
+        }
+
+        .btn-outline:hover {
+            border-color: #61d0ff70;
+            background: #61d0ff0b;
+        }
+
+        .btn-blue {
+            background: linear-gradient(100deg, #61d0ff, #3d8cff);
+            color: #071329;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 142px 0 72px;
+            min-height: 750px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border-radius: 30px;
+            border: 1px solid #61d0ff35;
+            background: #61d0ff0c;
+            color: #c2edff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: var(--yellow);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px #ffe56b18;
+            animation: pulse 2s infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 6.5vw, 82px);
+            line-height: .99;
+            letter-spacing: -4px;
+            margin: 25px 0;
+        }
+
+        .hero-text {
+            color: var(--muted);
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 570px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin-top: 29px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #8298b7;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 32px;
+        }
+
+        .hero-note b {
+            color: #e7f2ff;
+        }
+
+        /* TELEFON VA VIDEO */
+
+        .hero-media {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 630px;
+        }
+
+        .phone-glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            background: #278aff45;
+            filter: blur(90px);
+            border-radius: 50%;
+            animation: glow 5s ease-in-out infinite alternate;
+        }
+
+        .phone {
+            position: relative;
+            width: 335px;
+            height: 590px;
+            padding: 11px;
+            border-radius: 43px;
+            z-index: 2;
+            background: linear-gradient(135deg, #61d0ff, #276bff, #ffe56b);
+            box-shadow: 0 30px 80px #0008, 0 0 40px #3d8cff25;
+            animation: phoneFloat 5s ease-in-out infinite;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 32px;
+            background: #000;
+            border: 3px solid #071329;
+        }
+
+        .phone-screen video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .phone-camera {
+            position: absolute;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 72px;
+            height: 18px;
+            background: #050505;
+            border-radius: 20px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .float-label {
+            position: absolute;
+            z-index: 5;
+            padding: 13px 17px;
+            border-radius: 15px;
+            background: #0b1c36f5;
+            border: 1px solid #ffffff25;
+            backdrop-filter: blur(15px);
+            color: #a9bedb;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 15px 35px #0005;
+        }
+
+        .float-label b {
+            display: block;
+            color: var(--yellow);
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .fl1 {
+            top: 75px;
+            right: -5px;
+            animation: float 5s infinite;
+        }
+
+        .fl2 {
+            bottom: 75px;
+            left: -5px;
+            animation: float 5.5s infinite;
+        }
+
+        /* FORMULA KO'RSATKICH */
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--line);
+            border-radius: 21px;
+            background: #0b1c36bb;
+            overflow: hidden;
+        }
+
+        .stat {
+            padding: 23px 28px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat+.stat {
+            border-left: 1px solid var(--line);
+        }
+
+        .stat strong {
+            color: var(--blue);
+            font: 700 27px "Space Grotesk", sans-serif;
+        }
+
+        .stat span {
+            color: #91a6c3;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        /* TEOREMA */
+
+        .theorem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .formula-big {
+            font: 700 clamp(37px, 5vw, 60px) "Space Grotesk", sans-serif;
+            color: var(--yellow);
+            text-align: center;
+            padding: 25px 12px;
+            background: #07152c;
+            border: 1px solid #61d0ff30;
+            border-radius: 17px;
+        }
+
+        .formula-list {
+            display: grid;
+            gap: 13px;
+            margin-top: 7px;
+        }
+
+        .formula-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #dce9f8;
+            font-size: 13px;
+        }
+
+        .letter {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 34px;
+            border-radius: 10px;
+            background: #61d0ff18;
+            color: var(--blue);
+            font-weight: 900;
+        }
+
+        .triangle-demo {
+            width: 100%;
+            max-width: 360px;
+            margin: 5px auto 0;
+            display: block;
+        }
+
+        .triangle-demo path {
+            fill: #61d0ff0a;
+            stroke: var(--blue);
+            stroke-width: 3;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 7px #61d0ff77);
+        }
+
+        .triangle-demo text {
+            fill: var(--yellow);
+            font: 700 16px "Space Grotesk", sans-serif;
+        }
+
+        /* HAYOTIY MISOLLAR */
+
+        .examples-section {
+            background: linear-gradient(180deg, #08172f99, #0a1b36bb);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .example-card {
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: #0d2040;
+            transition: transform .35s, border-color .35s;
+        }
+
+        .example-card:hover {
+            transform: translateY(-6px);
+            border-color: #61d0ff66;
+        }
+
+        .example-image {
+            height: 270px;
+            background: #08172f;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .example-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .example-card:hover .example-image img {
+            transform: scale(1.045);
+        }
+
+        .example-content {
+            padding: 22px 24px;
+        }
+
+        .example-number {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.4px;
+        }
+
+        .example-content h3 {
+            font-size: 19px;
+            margin: 9px 0;
+        }
+
+        .example-content p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        .example-formula {
+            margin-top: 13px;
+            padding: 12px 14px;
+            background: #07172f;
+            border: 1px solid #61d0ff26;
+            border-radius: 12px;
+            color: var(--yellow);
+            font: 700 14px "Space Grotesk", sans-serif;
+        }
+
+        .image-zoom {
+            cursor: zoom-in;
+            position: relative;
+        }
+
+        .image-zoom::after {
+            content: "⤢ Kattalashtirish";
+            position: absolute;
+            right: 13px;
+            bottom: 13px;
+            padding: 8px 11px;
+            border-radius: 9px;
+            background: #071329df;
+            border: 1px solid #ffffff2a;
+            color: #bdeeff;
+            font-size: 11px;
+            font-weight: 800;
+            opacity: 0;
+            transform: translateY(7px);
+            transition: .25s;
+        }
+
+        .image-zoom:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* INTERAKTIV KALKULYATOR */
+
+        .lab-section {
+            position: relative;
+        }
+
+        .lab-layout {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .calculator-panel {
+            padding: 25px;
+        }
+
+        .calc-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .calc-tab {
+            border: 1px solid var(--line);
+            color: #b8c9df;
+            background: #081a33;
+            padding: 10px 13px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 900;
+            transition: .2s;
+        }
+
+        .calc-tab.active {
+            background: var(--blue);
+            color: #06142a;
+            border-color: var(--blue);
+        }
+
+        .calc-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .field label {
+            display: block;
+            color: #bfd0e5;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .field input {
+            width: 100%;
+            background: #07172f;
+            border: 1px solid #ffffff20;
+            outline: none;
+            color: white;
+            border-radius: 11px;
+            padding: 13px 14px;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .field input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #61d0ff17;
+        }
+
+        .calc-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 19px;
+        }
+
+        .calc-hint {
+            color: #8096b5;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .calc-result {
+            min-height: 310px;
+            padding: 25px;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 10%, #1b4d7c66, transparent 55%), #07172f;
+            border: 1px solid #61d0ff30;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-top {
+            color: #8da9c9;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+        }
+
+        .result-value {
+            font: 700 clamp(38px, 5vw, 56px) "Space Grotesk", sans-serif;
+            color: var(--yellow);
+            margin: 6px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .result-formula {
+            color: #c4d5e9;
+            font: 600 13px "Space Grotesk", sans-serif;
+            line-height: 1.8;
+        }
+
+        .calc-visual {
+            width: 100%;
+            height: 135px;
+        }
+
+        .calc-visual path {
+            fill: #61d0ff10;
+            stroke: var(--blue);
+            stroke-width: 3;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 6px #61d0ff55);
+        }
+
+        .calc-visual text {
+            fill: var(--yellow);
+            font: 700 13px "Space Grotesk", sans-serif;
+        }
+
+        .calc-error {
+            color: #ff9db1;
+            font-size: 12px;
+            min-height: 18px;
+            margin-top: 9px;
+        }
+
+        /* GEOMETRIYA LABORATORIYASI */
+
+        .visualizer {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .visualizer-art {
+            padding: 25px;
+            min-height: 315px;
+            display: grid;
+            place-items: center;
+        }
+
+        .visualizer-art svg {
+            width: 100%;
+            max-width: 420px;
+            overflow: visible;
+        }
+
+        .visualizer-art path {
+            fill: #61d0ff12;
+            stroke: var(--blue);
+            stroke-width: 4;
+            filter: drop-shadow(0 0 8px #61d0ff70);
+        }
+
+        .visualizer-art text {
+            fill: var(--yellow);
+            font: 700 17px "Space Grotesk", sans-serif;
+        }
+
+        .visualizer-copy h3 {
+            font-size: 23px;
+            margin: 0 0 10px;
+        }
+
+        .visualizer-copy p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .visualizer-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .pill {
+            background: #61d0ff13;
+            border: 1px solid #61d0ff2c;
+            color: #bcecff;
+            border-radius: 30px;
+            padding: 7px 11px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* TEST */
+
+        .quiz-card {
+            max-width: 800px;
+            padding: 26px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            color: #8ea7c7;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .quiz-progress {
+            height: 6px;
+            background: #ffffff15;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0 23px;
+        }
+
+        .quiz-progress span {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue), var(--yellow));
+            transition: width .35s;
+        }
+
+        .quiz-question {
+            font: 700 22px "Space Grotesk", sans-serif;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            text-align: left;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #07172f;
+            border: 1px solid #ffffff20;
+            color: #dce9f8;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--blue);
+            transform: translateY(-2px);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--green);
+            background: #6ff0bd18;
+            color: var(--green);
+        }
+
+        .quiz-option.wrong {
+            border-color: #ff829a;
+            background: #ff829a14;
+            color: #ff9db1;
+        }
+
+        .quiz-feedback {
+            min-height: 25px;
+            margin-top: 13px;
+            color: #a8bad2;
+            font-size: 12px;
+        }
+
+        .quiz-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .quiz-score {
+            color: var(--yellow);
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        /* AHAMIYATI */
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .why-card {
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            background: #0c1e39;
+            transition: .3s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: #61d0ff55;
+        }
+
+        .why-icon {
+            font-size: 29px;
+        }
+
+        .why-card h3 {
+            font-size: 17px;
+            margin: 14px 0 8px;
+        }
+
+        .why-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 30px 0;
+            color: #7188a8;
+            font-size: 11px;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* RASMNI KATTALASHTIRISH */
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+            background: rgba(2, 7, 18, .94);
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            transition: .25s;
+            cursor: zoom-out;
+        }
+
+        .lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox img {
+            max-width: 94vw;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 25px 90px #0009;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 22px;
+            right: 25px;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #ffffff35;
+            border-radius: 50%;
+            background: #10294d;
+            color: white;
+            font-size: 25px;
+        }
+
+        /* SICHQONCHA ATROFIDAGI FORMULALAR */
+
+        .cursor-formula-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 6;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .cursor-formula {
+            position: fixed;
+            left: 0;
+            top: 0;
+            font: 800 15px "Space Grotesk", sans-serif;
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+            text-shadow: 0 0 7px currentColor, 0 0 17px currentColor;
+            will-change: transform, opacity;
+            animation: cursorFormula 1.35s ease-out forwards;
+        }
+
+        @keyframes cursorFormula {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translateY(10px) scale(.65) rotate(var(--rot));
+                filter: blur(3px);
+            }
+
+            18% {
+                opacity: .9;
+                filter: blur(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translate(var(--dx), -82px) scale(1.15) rotate(var(--rot));
+                filter: blur(2px);
+            }
+        }
+
+        /* SCROLL ANIMATSIYA */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity .75s, transform .75s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 9px #ffe56b08;
+            }
+        }
+
+        @keyframes float {
+            50% {
+                translate: 0 -12px;
+            }
+        }
+
+        @keyframes glow {
+            to {
+                opacity: 1;
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes phoneFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(1deg);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(-1deg);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:950px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero {
+                padding-top: 125px;
+            }
+
+            .hero-media {
+                min-height: 620px;
+            }
+
+            .theorem-grid,
+            .lab-layout,
+            .visualizer {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stat+.stat {
+                border-left: 0;
+                border-top: 1px solid var(--line);
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:650px) {
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .nav {
+                height: 68px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 15px;
+                right: 15px;
+                padding: 19px;
+                background: #0b1c36;
+                border: 1px solid var(--line);
+                border-radius: 15px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 17px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 112px 0 55px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: clamp(43px, 12vw, 60px);
+                letter-spacing: -2.8px;
+            }
+
+            .hero-text {
+                font-size: 13px;
+            }
+
+            .hero-media {
+                min-height: 530px;
+            }
+
+            .phone {
+                width: 275px;
+                height: 485px;
+                border-radius: 36px;
+            }
+
+            .phone-screen {
+                border-radius: 27px;
+            }
+
+            .fl1 {
+                right: -3px;
+                top: 35px;
+            }
+
+            .fl2 {
+                left: -3px;
+                bottom: 35px;
+            }
+
+            .section {
+                padding: 66px 0;
+            }
+
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .example-image {
+                height: 235px;
+            }
+
+            .calc-fields {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .bg-t1 {
+                left: -130px;
+            }
+
+            .bg-t2 {
+                right: -120px;
+            }
+
+            .bg-t3,
+            .bg-t4 {
+                opacity: .13;
+            }
+
+            .bgf1,
+            .bgf2,
+            .bgf3,
+            .bgf4 {
+                font-size: 11px;
+            }
+
+            .cursor-formula {
+                font-size: 12px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            .cursor-formula-layer {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- DEKORATIV MATEMATIK FON -->
+
+    <div class="math-background" aria-hidden="true">
+
+        <svg class="bg-triangle bg-t1" viewBox="0 0 240 200">
+            <path d="M20 180 L20 20 L220 180 Z" />
+            <path class="angle-mark" d="M20 150 L50 150 L50 180" />
+            <text class="bg-label" x="9" y="105">a</text>
+            <text class="bg-label" x="117" y="195">b</text>
+            <text class="bg-label" x="125" y="93">c</text>
+        </svg>
+
+        <svg class="bg-triangle bg-t2" viewBox="0 0 240 200">
+            <path d="M20 180 L20 20 L220 180 Z" />
+            <path class="angle-mark" d="M20 150 L50 150 L50 180" />
+        </svg>
+
+        <svg class="bg-triangle bg-t3" viewBox="0 0 240 200">
+            <path d="M20 180 L20 20 L220 180 Z" />
+            <path class="angle-mark" d="M20 150 L50 150 L50 180" />
+        </svg>
+
+        <svg class="bg-triangle bg-t4" viewBox="0 0 260 210">
+            <path d="M20 180 L110 20 L245 180 Z" />
+            <path class="angle-mark" d="M110 20 L110 180" />
+        </svg>
+
+        <svg class="bg-triangle bg-t5" viewBox="0 0 240 200">
+            <path d="M20 180 L95 18 L220 180 Z" />
+        </svg>
+
+        <svg class="bg-triangle bg-t6" viewBox="0 0 240 200">
+            <path d="M20 180 L20 30 L210 180 Z" />
+        </svg>
+
+        <span class="bg-formula bgf1">S = ½ × a × h</span>
+        <span class="bg-formula bgf2">sin A / a = sin B / b</span>
+        <span class="bg-formula bgf3">a² + b² = c²</span>
+        <span class="bg-formula bgf4">c² = a² + b² − 2ab cos C</span>
+
+    </div>
+
+    <!-- HEADER -->
+
+    <header class="site-header" id="siteHeader">
+
+        <div class="container nav">
+
+            <a class="brand" href="#home">
+                <span class="brand-mark">∠</span>
+                <span>PIFAGOR<em>.</em></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Bosh sahifa</a>
+                <a href="#theorem">Teorema</a>
+                <a href="#examples">Hayotiy misollar</a>
+                <a href="#laboratory">Kalkulyator</a>
+                <a href="#quiz">Test</a>
+            </nav>
+
+            <a class="nav-cta" href="#laboratory">Sinab ko‘rish ↗</a>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Menyuni ochish">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- BOSH SAHIFA -->
+
+        <section class="hero" id="home">
+
+            <div class="container hero-grid">
+
+                <div class="reveal">
+
+                    <div class="kicker">
+                        <span class="dot"></span>
+                        MATEMATIKA REAL HAYOTDA
+                    </div>
+
+                    <h1>
+                        Pifagor<br>
+                        <span class="gradient">teoremasi</span><br>
+                        hayotimizda.
+                    </h1>
+
+                    <p class="hero-text">
+                        Bir formula — ko‘plab amaliy yechimlar.
+                        Atrofimizdagi masofalar, qurilishlar va kundalik
+                        buyumlar ortida qanday matematik sir
+                        yashiringanini kashf qiling.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#theorem">
+                            Teoremani o‘rganish ↗
+                        </a>
+
+                        <a class="btn btn-outline" href="#examples">
+                            ▶ Hayotiy misollar
+                        </a>
+                    </div>
+
+                    <div class="hero-note">
+                        <span style="color:var(--yellow)">✦</span>
+                        <span>
+                            <b>O‘rgan. Tasavvur qil. Hisobla.</b>
+                            — matematika real hayotda
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- VIDEO DOIM TELEFON ICHIDA -->
+
+                <div class="hero-media reveal">
+
+                    <div class="phone-glow"></div>
+
+                    <div class="phone">
+
+                        <div class="phone-camera"></div>
+
+                        <div class="phone-screen">
+
+                            <video controls playsinline preload="metadata" poster="pifagor.png">
+
+                                <source src="video.mp4" type="video/mp4">
+
+                                Brauzeringiz videoni qo‘llab-quvvatlamaydi.
+
+                            </video>
+
+                        </div>
+
+                    </div>
+
+                    <div class="float-label fl1">
+                        TEOREMA
+                        <b>a² + b² = c²</b>
+                    </div>
+
+                    <div class="float-label fl2">
+                        REAL HAYOT
+                        <b>Amaliy matematika</b>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STATISTIKA -->
+
+        <section class="section" style="padding-top:0;padding-bottom:45px">
+
+            <div class="container">
+
+                <div class="stats-row reveal">
+
+                    <div class="stat">
+                        <strong>01</strong>
+                        <span>Qadimiy teorema<br>zamonaviy yechimlar</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>∞</strong>
+                        <span>Kundalik hayotda<br>ko‘plab qo‘llanishlar</span>
+                    </div>
+
+                    <div class="stat">
+                        <strong>90°</strong>
+                        <span>Hammasi to‘g‘ri<br>burchakdan boshlanadi</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TEOREMA -->
+
+        <section class="section" id="theorem">
+
+            <div class="container">
+
+                <div class="section-head reveal">
+
+                    <div class="tag">01 / ASOSIY TUSHUNCHA</div>
+
+                    <h2>
+                        Bir qoida.
+                        <span class="gradient">Aniq natija.</span>
+                    </h2>
+
+                    <p class="desc">
+                        To‘g‘ri burchakli uchburchakda gipotenuzaning kvadrati
+                        ikki katet kvadratlari yig‘indisiga teng.
+                        Bu qoida noma’lum masofani topish imkonini beradi.
+                    </p>
+
+                </div>
+
+                <div class="theorem-grid reveal">
+
+                    <div class="panel">
+
+                        <div class="formula-big">
+                            a² + b² = c²
+                        </div>
+
+                        <p class="desc" style="text-align:center;margin:15px auto 0">
+                            Pifagor teoremasining asosiy formulasi
+                        </p>
+
+                        <svg class="triangle-demo" viewBox="0 0 340 230" role="img"
+                            aria-label="Pifagor teoremasi uchburchagi">
+
+                            <path d="M55 190 L55 35 L285 190 Z" />
+
+                            <path d="M55 160 L85 160 L85 190" fill="none" stroke="#ffe56b" stroke-width="3" />
+
+                            <text x="30" y="112">a</text>
+                            <text x="165" y="218">b</text>
+                            <text x="180" y="93">c</text>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="formula-list">
+
+                            <div class="formula-row">
+                                <span class="letter">a</span>
+                                <span><b>Katet</b> — birinchi tomon</span>
+                            </div>
+
+                            <div class="formula-row">
+                                <span class="letter">b</span>
+                                <span><b>Katet</b> — ikkinchi tomon</span>
+                            </div>
+
+                            <div class="formula-row">
+                                <span class="letter">c</span>
+                                <span><b>Gipotenuza</b> — eng uzun tomon</span>
+                            </div>
+
+                        </div>
+
+                        <div class="example-formula" style="margin-top:22px">
+                            3² + 4² = 9 + 16 = 25
+                        </div>
+
+                        <p class="desc" style="margin-top:13px">
+                            Demak, c = √25 = 5.
+                            Katetlar 3 va 4 bo‘lsa, gipotenuza 5 ga teng.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HAYOTIY MISOLLAR -->
+
+        <section class="section examples-section" id="examples">
+
+            <div class="container">
+
+                <div class="section-head reveal">
+
+                    <div class="tag">02 / HAYOTIY MISOLLAR</div>
+
+                    <h2>
+                        Matematika
+                        <span class="gradient">atrofimizda.</span>
+                    </h2>
+
+                    <p class="desc">
+                        Pifagor teoremasi qurilish, texnologiya va yer
+                        o‘lchashda qanday ishlatilishini ko‘rib chiqing.
+                        Rasmlarni bosib kattalashtirishingiz mumkin.
+                    </p>
+
+                </div>
+
+                <div class="examples-grid">
+
+                    <article class="example-card reveal">
+
+                        <div class="example-image image-zoom" data-image="pifagor.png"
+                            data-alt="Pifagor teoremasi hayotiy misollar kollaji">
+
+                            <img src="pifagor.png" alt="Pifagor teoremasi hayotiy misollar" loading="lazy">
+
+                        </div>
+
+                        <div class="example-content">
+
+                            <div class="example-number">VISUAL 01</div>
+
+                            <h3>Pifagor teoremasi hayotda</h3>
+
+                            <p>
+                                Narvon, televizor diagonali, tom va yer
+                                maydoni misollarida teoremaning amaliy qo‘llanishi.
+                            </p>
+
+                            <div class="example-formula">
+                                a² + b² = c²
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <article class="example-card reveal">
+
+                        <div class="example-image image-zoom" data-image="pifagorface.png"
+                            data-alt="Pifagor va geometriya tarixi tasviri">
+
+                            <img src="pifagorface.png" alt="Pifagor va geometriya" loading="lazy">
+
+                        </div>
+
+                        <div class="example-content">
+
+                            <div class="example-number">VISUAL 02</div>
+
+                            <h3>Geometriya olamiga sayohat</h3>
+
+                            <p>
+                                Geometrik fikrlash va matematik formulalar
+                                qanday qilib kundalik masalalarni
+                                yechishga yordam beradi.
+                            </p>
+
+                            <div class="example-formula">
+                                S = ½ × a × h
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INTERAKTIV KALKULYATOR -->
+
+        <section class="section lab-section" id="laboratory">
+
+            <div class="container">
+
+                <div class="section-head reveal">
+
+                    <div class="tag">03 / INTERAKTIV LABORATORIYA</div>
+
+                    <h2>
+                        O‘zingiz hisoblab
+                        <span class="gradient">ko‘ring.</span>
+                    </h2>
+
+                    <p class="desc">
+                        Hisoblash turini tanlang, qiymatlarni kiriting
+                        va natijani darhol ko‘ring.
+                        Barcha hisob-kitoblar brauzeringizda bajariladi.
+                    </p>
+
+                </div>
+
+                <div class="lab-layout reveal">
+
+                    <div class="panel calculator-panel">
+
+                        <div class="calc-tabs" role="tablist" aria-label="Hisoblash turi">
+
+                            <button class="calc-tab active" data-mode="pythagoras" type="button">
+                                Pifagor
+                            </button>
+
+                            <button class="calc-tab" data-mode="area" type="button">
+                                Uchburchak yuzi
+                            </button>
+
+                            <button class="calc-tab" data-mode="cosine" type="button">
+                                Kosinuslar
+                            </button>
+
+                            <button class="calc-tab" data-mode="sinearea" type="button">
+                                Sinus orqali yuza
+                            </button>
+
+                        </div>
+
+                        <div id="calcFields" class="calc-fields"></div>
+
+                        <div class="calc-error" id="calcError" aria-live="polite"></div>
+
+                        <div class="calc-actions">
+
+                            <button class="btn btn-primary" id="calculateBtn" type="button">
+                                Hisoblash ↗
+                            </button>
+
+                            <span class="calc-hint" id="calcHint">
+                                Ikki katetni kiriting.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="calc-result" aria-live="polite">
+
+                        <div>
+
+                            <div class="result-top" id="resultTitle">
+                                NATIJA / GIPOTENUZA
+                            </div>
+
+                            <div class="result-value" id="resultValue">
+                                5
+                            </div>
+
+                            <div class="result-formula" id="resultFormula">
+                                c = √(3² + 4²) = 5
+                            </div>
+
+                        </div>
+
+                        <svg class="calc-visual" id="calcVisual" viewBox="0 0 320 145" role="img"
+                            aria-label="Hisoblangan uchburchak">
+
+                            <path d="M55 120 L55 25 L245 120 Z" />
+
+                            <text x="32" y="76">3</text>
+                            <text x="145" y="140">4</text>
+                            <text x="160" y="65">5</text>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GEOMETRIYA LABORATORIYASI -->
+
+        <section class="section" id="geometry">
+
+            <div class="container">
+
+                <div class="section-head reveal">
+
+                    <div class="tag">04 / GEOMETRIK TAJRIBA</div>
+
+                    <h2>
+                        Formulani
+                        <span class="gradient">tasavvur qiling.</span>
+                    </h2>
+
+                    <p class="desc">
+                        Uchburchak tomonlari o‘zgarganda uning shakli ham
+                        o‘zgaradi. Har bir uzunlik geometrik natijaga ta’sir qiladi.
+                    </p>
+
+                </div>
+
+                <div class="visualizer reveal">
+
+                    <div class="panel visualizer-art">
+
+                        <svg viewBox="0 0 420 260" role="img" aria-label="Geometrik uchburchak">
+
+                            <path d="M55 215 L55 40 L355 215 Z" />
+
+                            <path d="M55 180 L90 180 L90 215" fill="none" stroke="#ffe56b" stroke-width="3" />
+
+                            <text x="25" y="130">a</text>
+                            <text x="200" y="245">b</text>
+                            <text x="220" y="105">c</text>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="visualizer-copy">
+
+                        <h3>Uchburchakning uch tomoni</h3>
+
+                        <p>
+                            To‘g‘ri burchakli uchburchakda ikki katet
+                            o‘zaro perpendikulyar bo‘ladi.
+                            Gipotenuza esa eng uzun tomon hisoblanadi.
+                        </p>
+
+                        <div class="visualizer-pills">
+                            <span class="pill">Katet a</span>
+                            <span class="pill">Katet b</span>
+                            <span class="pill">Gipotenuza c</span>
+                            <span class="pill">Burchak 90°</span>
+                        </div>
+
+                        <div class="example-formula">
+                            c = √(a² + b²)
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MINI TEST -->
+
+        <section class="section examples-section" id="quiz">
+
+            <div class="container">
+
+                <div class="section-head reveal">
+
+                    <div class="tag">05 / BILIMINGIZNI SINANG</div>
+
+                    <h2>
+                        Kichik
+                        <span class="gradient">geometriya testi.</span>
+                    </h2>
+
+                    <p class="desc">
+                        Savollarga javob bering va natijangizni tekshiring.
+                        Har bir to‘g‘ri javob uchun bir ball olasiz.
+                    </p>
+
+                </div>
+
+                <div class="panel quiz-card reveal">
+
+                    <div class="quiz-top">
+
+                        <span id="quizCounter">1 / 5-SAVOL</span>
+
+                        <span class="quiz-score" id="quizScore">
+                            BALL: 0
+                        </span>
+
+                    </div>
+
+                    <div class="quiz-progress">
+                        <span id="quizProgress"></span>
+                    </div>
+
+                    <div class="quiz-question" id="quizQuestion">
+                        Katetlari 3 va 4 bo‘lgan uchburchakning
+                        gipotenuzasi nechaga teng?
+                    </div>
+
+                    <div class="quiz-options" id="quizOptions"></div>
+
+                    <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+
+                    <div class="quiz-bottom">
+
+                        <span class="calc-hint">Javobni tanlang.</span>
+
+                        <button class="btn btn-primary" id="quizNext" type="button" disabled>
+                            Keyingi savol →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- AHAMIYATI -->
+
+        <section class="section" id="importance">
+
+            <div class="container">
+
+                <div class="section-head reveal">
+
+                    <div class="tag">06 / REAL HAYOTDAGI AHAMIYATI</div>
+
+                    <h2>
+                        Matematika —
+                        <span class="gradient">amaliy kuch.</span>
+                    </h2>
+
+                    <p class="desc">
+                        Pifagor teoremasi masofa va uzunliklarni hisoblashdan
+                        tortib muhandislik va loyihalashgacha bo‘lgan
+                        ko‘plab vazifalarda qo‘l keladi.
+                    </p>
+
+                </div>
+
+                <div class="why-grid reveal">
+
+                    <article class="why-card">
+                        <div class="why-icon">📐</div>
+                        <h3>Aniq o‘lchash</h3>
+                        <p>
+                            To‘g‘ridan-to‘g‘ri o‘lchash qiyin bo‘lgan
+                            diagonal va masofalarni hisoblash.
+                        </p>
+                    </article>
+
+                    <article class="why-card">
+                        <div class="why-icon">🏗️</div>
+                        <h3>Qurilish</h3>
+                        <p>
+                            Tom qiyaligi, narvon uzunligi va
+                            to‘g‘ri burchaklarni tekshirish.
+                        </p>
+                    </article>
+
+                    <article class="why-card">
+                        <div class="why-icon">🖥️</div>
+                        <h3>Texnologiya</h3>
+                        <p>
+                            Ekran diagonali va grafik geometriyadagi
+                            masofalarni aniqlash.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-row">
+
+            <a class="brand" href="#home">
+                <span class="brand-mark">∠</span>
+                <span>PIFAGOR<em>.</em></span>
+            </a>
+
+            <span>
+                Matematika — hayotni tushunishning qulay vositasi.
+            </span>
+
+            <span>
+                Interaktiv o‘quv loyihasi · 2026
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- RASMNI KATTALASHTIRISH OYNASI -->
+
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+
+        <button class="lightbox-close" id="lightboxClose" aria-label="Yopish">
+            ×
+        </button>
+
+        <img id="lightboxImage" src="" alt="">
+
+    </div>
+
+    <script>
+
+        // =================================
+        // HEADER VA MOBIL MENYU
+        // =================================
+
+        const siteHeader = document.getElementById("siteHeader");
+
+        window.addEventListener("scroll", () => {
+            siteHeader.classList.toggle("scrolled", window.scrollY > 20);
+        }, { passive: true });
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+        });
+
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+            });
+        });
+
+
+        // =================================
+        // SCROLL REVEAL
+        // =================================
+
+        const revealObserver = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(el => {
+            revealObserver.observe(el);
+        });
+
+
+        // =================================
+        // NAV ACTIVE HOLATI
+        // =================================
+
+        const sections = document.querySelectorAll("main section[id]");
+        const navAnchors = document.querySelectorAll(".nav-links a");
+
+        const sectionObserver = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    navAnchors.forEach(a => {
+
+                        a.classList.toggle(
+                            "active",
+                            a.getAttribute("href") === "#" + entry.target.id
+                        );
+
+                    });
+
+                }
+
+            });
+
+        }, { rootMargin: "-35% 0px -55% 0px" });
+
+        sections.forEach(section => sectionObserver.observe(section));
+
+
+        // =================================
+        // RASMLARNI KATTALASHTIRISH
+        // =================================
+
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxClose = document.getElementById("lightboxClose");
+
+        document.querySelectorAll(".image-zoom").forEach(card => {
+
+            card.addEventListener("click", () => {
+
+                const img = card.querySelector("img");
+
+                lightboxImage.src = card.dataset.image || img.src;
+                lightboxImage.alt = card.dataset.alt || img.alt;
+
+                lightbox.classList.add("open");
+                lightbox.setAttribute("aria-hidden", "false");
+
+                document.body.style.overflow = "hidden";
+
+            });
+
+        });
+
+        function closeLightbox() {
+
+            lightbox.classList.remove("open");
+            lightbox.setAttribute("aria-hidden", "true");
+
+            document.body.style.overflow = "";
+
+        }
+
+        lightboxClose.addEventListener("click", closeLightbox);
+
+        lightbox.addEventListener("click", e => {
+
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+
+        });
+
+        document.addEventListener("keydown", e => {
+
+            if (e.key === "Escape") {
+                closeLightbox();
+            }
+
+        });
+
+
+        // =================================
+        // INTERAKTIV KALKULYATOR
+        // =================================
+
+        const calcTabs = document.querySelectorAll(".calc-tab");
+        const calcFields = document.getElementById("calcFields");
+        const calcError = document.getElementById("calcError");
+
+        const resultTitle = document.getElementById("resultTitle");
+        const resultValue = document.getElementById("resultValue");
+        const resultFormula = document.getElementById("resultFormula");
+
+        const calcVisual = document.getElementById("calcVisual");
+        const calcHint = document.getElementById("calcHint");
+
+        let calcMode = "pythagoras";
+
+        const calculatorModes = {
+
+            pythagoras: {
+
+                title: "NATIJA / GIPOTENUZA",
+                hint: "Ikki katetni kiriting.",
+
+                fields: [
+
+                    {
+                        id: "a",
+                        label: "Katet a",
+                        value: 3,
+                        min: 0.01,
+                        step: "any"
+                    },
+
+                    {
+                        id: "b",
+                        label: "Katet b",
+                        value: 4,
+                        min: 0.01,
+                        step: "any"
+                    }
+
+                ]
+
+            },
+
+            area: {
+
+                title: "NATIJA / UCHBURCHAK YUZASI",
+                hint: "Asos va balandlikni kiriting.",
+
+                fields: [
+
+                    {
+                        id: "base",
+                        label: "Asos (a)",
+                        value: 8,
+                        min: 0.01,
+                        step: "any"
+                    },
+
+                    {
+                        id: "height",
+                        label: "Balandlik (h)",
+                        value: 5,
+                        min: 0.01,
+                        step: "any"
+                    }
+
+                ]
+
+            },
+
+            cosine: {
+
+                title: "NATIJA / UCHINCHI TOMON",
+                hint: "Ikki tomon va ular orasidagi burchakni kiriting.",
+
+                fields: [
+
+                    {
+                        id: "a",
+                        label: "Tomon a",
+                        value: 5,
+                        min: 0.01,
+                        step: "any"
+                    },
+
+                    {
+                        id: "b",
+                        label: "Tomon b",
+                        value: 7,
+                        min: 0.01,
+                        step: "any"
+                    },
+
+                    {
+                        id: "angle",
+                        label: "Burchak C (gradus)",
+                        value: 60,
+                        min: 0.01,
+                        max: 179.99,
+                        step: "any"
+                    }
+
+                ]
+
+            },
+
+            sinearea: {
+
+                title: "NATIJA / UCHBURCHAK YUZASI",
+                hint: "Ikki tomon va ular orasidagi burchakni kiriting.",
+
+                fields: [
+
+                    {
+                        id: "a",
+                        label: "Tomon a",
+                        value: 6,
+                        min: 0.01,
+                        step: "any"
+                    },
+
+                    {
+                        id: "b",
+                        label: "Tomon b",
+                        value: 8,
+                        min: 0.01,
+                        step: "any"
+                    },
+
+                    {
+                        id: "angle",
+                        label: "Burchak C (gradus)",
+                        value: 30,
+                        min: 0.01,
+                        max: 179.99,
+                        step: "any"
+                    }
+
+                ]
+
+            }
+
+        };
+
+
+        // Sonlarni chiroyli chiqarish
+
+        function formatNumber(n) {
+
+            if (!Number.isFinite(n)) {
+                return "—";
+            }
+
+            return Number(n.toFixed(4)).toString();
+
+        }
+
+
+        // Kiritilgan qiymatni olish
+
+        function fieldValue(id) {
+
+            const el = document.getElementById("field-" + id);
+
+            return el ? Number(el.value) : NaN;
+
+        }
+
+
+        // Kalkulyator maydonlarini chiqarish
+
+        function renderFields() {
+
+            const config = calculatorModes[calcMode];
+
+            calcFields.innerHTML = config.fields.map(field => `
+
+        <div class="field">
+
+            <label for="field-${field.id}">
+                ${field.label}
+            </label>
+
+            <input
+                id="field-${field.id}"
+                type="number"
+                value="${field.value}"
+                min="${field.min ?? 0}"
+                ${field.max ? `max="${field.max}"` : ""}
+                step="${field.step}"
+                inputmode="decimal"
+            >
+
+        </div>
+
+    `).join("");
+
+            resultTitle.textContent = config.title;
+            calcHint.textContent = config.hint;
+
+            calcFields.querySelectorAll("input").forEach(input => {
+                input.addEventListener("input", calculate);
+            });
+
+            calculate();
+
+        }
+
+
+        // Uchburchak chizmasini yangilash
+
+        function setTriangleVisual(labels = ["a", "b", "c"]) {
+
+            calcVisual.innerHTML = `
+
+        <path d="M55 120 L55 25 L245 120 Z"/>
+
+        <path d="M55 97 L78 97 L78 120 Z"
+              fill="none"
+              stroke="#ffe56b"
+              stroke-width="2"/>
+
+        <text x="31" y="76">${labels[0]}</text>
+        <text x="145" y="140">${labels[1]}</text>
+        <text x="160" y="65">${labels[2]}</text>
+
+    `;
+
+        }
+
+
+        // ASOSIY HISOBLASH FUNKSIYASI
+
+        function calculate() {
+
+            calcError.textContent = "";
+
+            let result;
+            let formula;
+            let labels;
+
+
+            // 1. PITAGOR TEOREMASI
+
+            if (calcMode === "pythagoras") {
+
+                const a = fieldValue("a");
+                const b = fieldValue("b");
+
+                if (!(a > 0 && b > 0)) {
+
+                    return showCalcError(
+                        "Katetlar 0 dan katta bo‘lishi kerak."
+                    );
+
+                }
+
+                result = Math.hypot(a, b);
+
+                formula =
+                    `c = √(${formatNumber(a)}² + ${formatNumber(b)}²) = ${formatNumber(result)}`;
+
+                labels = [
+                    formatNumber(a),
+                    formatNumber(b),
+                    formatNumber(result)
+                ];
+
+            }
+
+
+            // 2. UCHBURCHAK YUZASI
+
+            if (calcMode === "area") {
+
+                const base = fieldValue("base");
+                const height = fieldValue("height");
+
+                if (!(base > 0 && height > 0)) {
+
+                    return showCalcError(
+                        "Asos va balandlik 0 dan katta bo‘lishi kerak."
+                    );
+
+                }
+
+                result = base * height / 2;
+
+                formula =
+                    `S = ½ × ${formatNumber(base)} × ${formatNumber(height)} = ${formatNumber(result)}`;
+
+                labels = [
+                    formatNumber(height),
+                    formatNumber(base),
+                    "S"
+                ];
+
+            }
+
+
+            // 3. KOSINUSLAR TEOREMASI
+
+            if (calcMode === "cosine") {
+
+                const a = fieldValue("a");
+                const b = fieldValue("b");
+                const angle = fieldValue("angle");
+
+                if (!(a > 0 && b > 0 && angle > 0 && angle < 180)) {
+
+                    return showCalcError(
+                        "Tomonlar musbat, burchak esa 0° dan 180° gacha bo‘lishi kerak."
+                    );
+
+                }
+
+                const radians = angle * Math.PI / 180;
+
+                const radicand =
+                    a * a + b * b - 2 * a * b * Math.cos(radians);
+
+                result = Math.sqrt(Math.max(0, radicand));
+
+                formula =
+                    `c = √(${formatNumber(a)}² + ${formatNumber(b)}² − 2×${formatNumber(a)}×${formatNumber(b)}×cos ${formatNumber(angle)}°) = ${formatNumber(result)}`;
+
+                labels = [
+                    formatNumber(a),
+                    formatNumber(b),
+                    formatNumber(result)
+                ];
+
+            }
+
+
+            // 4. SINUS ORQALI UCHBURCHAK YUZASI
+
+            if (calcMode === "sinearea") {
+
+                const a = fieldValue("a");
+                const b = fieldValue("b");
+                const angle = fieldValue("angle");
+
+                if (!(a > 0 && b > 0 && angle > 0 && angle < 180)) {
+
+                    return showCalcError(
+                        "Tomonlar musbat, burchak esa 0° dan 180° gacha bo‘lishi kerak."
+                    );
+
+                }
+
+                result =
+                    0.5 * a * b * Math.sin(angle * Math.PI / 180);
+
+                formula =
+                    `S = ½ × ${formatNumber(a)} × ${formatNumber(b)} × sin ${formatNumber(angle)}° = ${formatNumber(result)}`;
+
+                labels = [
+                    formatNumber(a),
+                    formatNumber(b),
+                    "S"
+                ];
+
+            }
+
+
+            // NATIJANI CHIQARISH
+
+            resultValue.textContent = formatNumber(result);
+
+            resultFormula.textContent = formula;
+
+            setTriangleVisual(labels);
+
+        }
+
+
+        // XATOLIKNI KO'RSATISH
+
+        function showCalcError(message) {
+
+            calcError.textContent = message;
+
+            resultValue.textContent = "—";
+
+            resultFormula.textContent = "Qiymatlarni tekshiring.";
+
+        }
+
+
+        // KALKULYATOR TABLARINI BOSHQARISH
+
+        calcTabs.forEach(tab => {
+
+            tab.addEventListener("click", () => {
+
+                calcTabs.forEach(t => {
+                    t.classList.remove("active");
+                });
+
+                tab.classList.add("active");
+
+                calcMode = tab.dataset.mode;
+
+                renderFields();
+
+            });
+
+        });
+
+        document
+            .getElementById("calculateBtn")
+            .addEventListener("click", calculate);
+
+        renderFields();
+
+
+        // =================================
+        // INTERAKTIV MINI TEST
+        // =================================
+
+        const quizQuestions = [
+
+            {
+
+                q: "Katetlari 3 va 4 bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasi nechaga teng?",
+
+                options: ["5", "6", "7", "8"],
+
+                correct: 0,
+
+                explain: "3² + 4² = 9 + 16 = 25, √25 = 5."
+
+            },
+
+            {
+
+                q: "Pifagor teoremasi qaysi uchburchak uchun qo‘llanadi?",
+
+                options: [
+                    "Teng tomonli",
+                    "O‘tmas burchakli",
+                    "To‘g‘ri burchakli",
+                    "Har qanday uchburchak"
+                ],
+
+                correct: 2,
+
+                explain: "Pifagor teoremasi to‘g‘ri burchakli uchburchakka tegishli."
+
+            },
+
+            {
+
+                q: "Uchburchak yuzasi asos va balandlik orqali qanday topiladi?",
+
+                options: [
+                    "S = a × h",
+                    "S = ½ × a × h",
+                    "S = a + h",
+                    "S = a² + h²"
+                ],
+
+                correct: 1,
+
+                explain: "Uchburchak yuzasi asos bilan balandlik ko‘paytmasining yarmiga teng."
+
+            },
+
+            {
+
+                q: "Kosinuslar teoremasidagi asosiy ifoda qaysi?",
+
+                options: [
+                    "c² = a² + b² − 2ab cos C",
+                    "c = a + b",
+                    "S = a × b",
+                    "a² = b² + c²"
+                ],
+
+                correct: 0,
+
+                explain: "Kosinuslar teoremasi: c² = a² + b² − 2ab cos C."
+
+            },
+
+            {
+
+                q: "12 m va 5 m tomonli to‘g‘ri to‘rtburchakning diagonali qancha?",
+
+                options: [
+                    "15 m",
+                    "16 m",
+                    "13 m",
+                    "17 m"
+                ],
+
+                correct: 2,
+
+                explain: "√(12² + 5²) = √169 = 13 m."
+
+            }
+
+        ];
+
+
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        const quizCounter = document.getElementById("quizCounter");
+        const quizScoreEl = document.getElementById("quizScore");
+        const quizProgress = document.getElementById("quizProgress");
+        const quizQuestion = document.getElementById("quizQuestion");
+        const quizOptions = document.getElementById("quizOptions");
+        const quizFeedback = document.getElementById("quizFeedback");
+        const quizNext = document.getElementById("quizNext");
+
+
+        // TEST SAVOLINI KO'RSATISH
+
+        function renderQuiz() {
+
+            quizAnswered = false;
+
+            const q = quizQuestions[quizIndex];
+
+            quizCounter.textContent =
+                `${quizIndex + 1} / ${quizQuestions.length}-SAVOL`;
+
+            quizScoreEl.textContent = `BALL: ${quizScore}`;
+
+            quizProgress.style.width =
+                `${(quizIndex / quizQuestions.length) * 100}%`;
+
+            quizQuestion.textContent = q.q;
+
+            quizFeedback.textContent = "";
+
+            quizNext.disabled = true;
+
+            quizNext.textContent =
+                quizIndex === quizQuestions.length - 1
+                    ? "Natijani ko‘rish →"
+                    : "Keyingi savol →";
+
+            quizOptions.innerHTML = "";
+
+
+            q.options.forEach((option, index) => {
+
+                const button = document.createElement("button");
+
+                button.type = "button";
+
+                button.className = "quiz-option";
+
+                button.textContent =
+                    `${String.fromCharCode(65 + index)}. ${option}`;
+
+                button.addEventListener("click", () => {
+                    answerQuiz(index);
+                });
+
+                quizOptions.appendChild(button);
+
+            });
+
+        }
+
+
+        // JAVOBNI TEKSHIRISH
+
+        function answerQuiz(selected) {
+
+            if (quizAnswered) return;
+
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIndex];
+
+            const buttons =
+                [...quizOptions.querySelectorAll("button")];
+
+            buttons.forEach((button, index) => {
+
+                button.disabled = true;
+
+                if (index === q.correct) {
+                    button.classList.add("correct");
+                }
+
+                if (index === selected && index !== q.correct) {
+                    button.classList.add("wrong");
+                }
+
+            });
+
+
+            if (selected === q.correct) {
+
+                quizScore++;
+
+                quizFeedback.textContent =
+                    "✓ To‘g‘ri javob! " + q.explain;
+
+                quizFeedback.style.color = "var(--green)";
+
+            } else {
+
+                quizFeedback.textContent =
+                    "✕ Bu safar xato. " + q.explain;
+
+                quizFeedback.style.color = "#ff9db1";
+
+            }
+
+            quizScoreEl.textContent = `BALL: ${quizScore}`;
+
+            quizProgress.style.width =
+                `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+
+            quizNext.disabled = false;
+
+        }
+
+
+        // KEYINGI SAVOL
+
+        quizNext.addEventListener("click", () => {
+
+            if (!quizAnswered) return;
+
+            if (quizIndex < quizQuestions.length - 1) {
+
+                quizIndex++;
+
+                renderQuiz();
+
+            } else {
+
+                quizCounter.textContent = "TEST YAKUNLANDI";
+
+                quizQuestion.textContent =
+                    `Siz ${quizQuestions.length} ta savoldan ${quizScore} tasiga to‘g‘ri javob berdingiz!`;
+
+                quizOptions.innerHTML = "";
+
+                quizFeedback.textContent =
+                    quizScore === quizQuestions.length
+                        ? "Ajoyib! Geometriyani juda yaxshi o‘zlashtirgansiz."
+                        : "Yaxshi urinish! Formulalarni yana bir bor ko‘rib chiqing.";
+
+                quizNext.textContent = "Qayta boshlash ↻";
+
+                quizNext.disabled = false;
+
+                quizNext.onclick = () => {
+
+                    quizIndex = 0;
+
+                    quizScore = 0;
+
+                    quizNext.onclick = null;
+
+                    renderQuiz();
+
+                };
+
+            }
+
+        });
+
+        renderQuiz();
+
+
+        // =================================
+        // SICHQONCHA ATROFIDA FORMULALAR
+        // =================================
+
+        const cursorLayer = document.createElement("div");
+
+        cursorLayer.className = "cursor-formula-layer";
+
+        document.body.appendChild(cursorLayer);
+
+
+        const mouseFormulas = [
+
+            "a² + b² = c²",
+            "S = ½ah",
+            "√(x² + y²)",
+            "sin A / a = sin B / b",
+            "c² = a² + b² − 2ab cos C",
+            "3² + 4² = 5²",
+            "90°",
+            "S = ½ab sin C",
+            "√169 = 13",
+            "a² = c² − b²"
+
+        ];
+
+
+        const mouseColors = [
+
+            "#61d0ff",
+            "#ffe56b",
+            "#a99aff",
+            "#6ff0bd",
+            "#ff9db1"
+
+        ];
+
+
+        let lastMouseFormula = 0;
+
+
+        document.addEventListener("pointermove", event => {
+
+            if (event.pointerType !== "mouse") return;
+
+            const now = performance.now();
+
+            if (now - lastMouseFormula < 115) return;
+
+            lastMouseFormula = now;
+
+
+            const el = document.createElement("span");
+
+            el.className = "cursor-formula";
+
+            el.textContent =
+                mouseFormulas[
+                Math.floor(Math.random() * mouseFormulas.length)
+                ];
+
+            el.style.left = event.clientX + "px";
+
+            el.style.top = event.clientY + "px";
+
+            el.style.color =
+                mouseColors[
+                Math.floor(Math.random() * mouseColors.length)
+                ];
+
+            el.style.setProperty(
+                "--dx",
+                `${Math.round((Math.random() - .5) * 100)}px`
+            );
+
+            el.style.setProperty(
+                "--rot",
+                `${Math.round((Math.random() - .5) * 30)}deg`
+            );
+
+            cursorLayer.appendChild(el);
+
+
+            // Animatsiya tugagach elementni o'chirish
+
+            el.addEventListener("animationend", () => {
+
+                el.remove();
+
+            }, { once: true });
+
+        });
+
+
+        // HARAKATNI KAMAYTIRISH SOZLAMASI
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            cursorLayer.remove();
+
+        }
+
+    </script>
+
+</body>
+
+</html>
